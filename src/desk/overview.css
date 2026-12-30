@@ -1,0 +1,127 @@
+/* The dashboard's colours, type and spacing, kept inside .lease-dash. */
+@font-face { font-family: Inter; font-weight: 300 800; font-display: swap; src: url('../assets/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 400 800; font-display: swap; src: url('../assets/fonts/montserrat-latin.woff2') format('woff2'); }
+.lease-dash {
+  --ld-ink: hsl(222 24% 13%); --ld-ink-2: hsl(222 10% 43%); --ld-line: hsl(40 16% 87%); --ld-tint: hsl(40 44% 99%); --ld-track: hsl(40 14% 92%);
+  --navy: hsl(222 32% 15%); --gold: hsl(36 54% 44%); --gold-2: hsl(38 62% 62%); --gold-ink: hsl(33 55% 30%); --sand: hsl(40 18% 82%);
+  --days-30: hsl(196 52% 42%); --days-60: hsl(41 82% 46%); --days-90: hsl(24 84% 50%); --days-180: hsl(5 70% 47%); --year: hsl(342 62% 31%);
+  --display: Montserrat, Inter, 'Segoe UI', sans-serif;
+  font-family: Inter, 'Segoe UI', Tahoma, sans-serif; font-size: 14px; line-height: 1.5; color: var(--ld-ink); margin-bottom: 36px;
+}
+.lease-dash h1, .lease-dash h2, .lease-dash p, .lease-dash ul { margin: 0; }
+.lease-dash h1 { font: 700 25px/1.2 var(--display); }
+.lease-dash a { color: var(--gold-ink); text-decoration: none; }
+.lease-dash a:hover { text-decoration: underline; }
+.lease-dash .good { color: hsl(152 44% 30%); }
+.ld-icon { flex: none; }
+.ld-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ld-head p, .ld-soft { color: var(--ld-ink-2); font-size: 13.5px; }
+.ld-head p { margin-top: 4px; }
+.ld-tools { display: flex; gap: 10px; align-items: center; }
+.ld-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--ld-track); }
+.lease-dash .ld-seg button { height: 34px; min-height: 0; padding: 0 16px; border: 0; border-radius: 8px; background: none; box-shadow: none; color: var(--ld-ink-2); font: 600 13px Inter, sans-serif; }
+.lease-dash .ld-seg button[aria-pressed=true] { background: #fff; color: var(--ld-ink); box-shadow: 0 1px 2px hsl(222 30% 15% / .12); }
+.lease-dash .ld-refresh { display: inline-flex; align-items: center; gap: 8px; height: 40px; min-height: 0; padding: 0 16px; border: 1px solid hsl(40 14% 78%); border-radius: 10px; background: #fff; color: var(--ld-ink); font: 600 13.5px Inter, sans-serif; }
+.ld-cards { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.ld-card { background: #fff; border: 1px solid var(--ld-line); border-radius: 14px; box-shadow: 0 1px 2px hsl(222 30% 15% / .05); min-width: 0; }
+.ld-card > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px 0; }
+.ld-card h2 { display: flex; align-items: center; gap: 8px; font: 700 14.5px/1.4 var(--display); }
+.ld-card h2 .ld-icon { color: var(--gold); }
+.ld-side { font-size: 13px; font-weight: 600; text-align: right; }
+.ld-side .ld-soft { font-weight: 400; font-size: 12.5px; }
+.ld-note { padding: 2px 20px 0; font-size: 12.5px; color: var(--ld-ink-2); }
+.ld-body { padding: 14px 20px 18px; }
+.ld-small, .ld-small p { font-size: 12px; color: var(--ld-ink-2); }
+.ld-body > .ld-small { margin-top: 12px; }
+.ld-row { display: flex; align-items: center; gap: 18px 24px; flex-wrap: wrap; }
+.ld-row > .ld-legend, .ld-grow { flex: 1 1 240px; min-width: 0; }
+.ld-donut { position: relative; flex: none; }
+.ld-donut svg { display: block; width: 100%; height: 100%; }
+.ld-donut circle { fill: none; stroke-width: 5; }
+.ld-track { stroke: var(--ld-line); }
+.ld-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ld-centre strong { font: 700 20px/1.05 var(--display); letter-spacing: -.02em; }
+.ld-centre span { margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--ld-ink-2); }
+.ld-legend { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+.ld-legend span { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ld-ink-2); white-space: nowrap; }
+.ld-legend i, .ld-key i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+.ld-legend b { display: block; margin-top: 2px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ld-legend small { color: var(--ld-ink-2); font-size: 11.5px; }
+.ld-boxes { flex: 1 1 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ld-box { padding: 14px 16px; border: 1px solid var(--ld-line); border-radius: 14px; background: var(--ld-tint); }
+.ld-box span { font-size: 12.5px; font-weight: 600; color: var(--ld-ink-2); }
+.ld-box strong { display: block; margin-top: 4px; font: 700 clamp(18px, 1.9vw, 26px)/1.3 var(--display); font-variant-numeric: tabular-nums; }
+.ld-box strong small { margin-left: 5px; font-size: 13px; font-weight: 500; opacity: .7; }
+.ld-box em { font-style: normal; font-size: 12px; color: var(--ld-ink-2); }
+.ld-box.dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ld-box.dark span { color: hsl(40 30% 82%); }
+.ld-scroll { overflow-x: auto; }
+.ld-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ld-table thead th { padding: 9px 14px; text-align: left; background: var(--ld-tint); border-bottom: 1px solid var(--ld-line); color: var(--ld-ink-2); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.ld-table td, .ld-table tbody th { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--ld-line); font-weight: 400; vertical-align: middle; }
+.ld-table tbody th { font-weight: 600; }
+.ld-table tbody tr:last-child > * { border-bottom: 0; }
+.ld-table tbody tr:hover > * { background: hsl(38 62% 93% / .5); }
+.ld-table thead .n, .ld-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.ld-table .grand > * { border-top: 2px solid var(--ld-line); background: var(--ld-tint); font-weight: 700; }
+.ld-table small { display: block; font-size: 12px; color: var(--ld-ink-2); }
+.lease-dash .ld-name { font-weight: 600; color: var(--ld-ink); }
+.ld-date { display: block; white-space: nowrap; font-size: 12.5px; }
+.ld-card > header + .ld-scroll { margin-top: 12px; }
+.ld-meter { height: 6px; border-radius: 99px; background: var(--ld-track); overflow: hidden; margin-top: 10px; }
+.ld-meter i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+.ld-area { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ld-line); }
+.ld-area > div:first-child { display: flex; justify-content: space-between; color: var(--ld-ink); font-size: 12.5px; }
+.ld-area p { margin-top: 6px; }
+.ld-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lease-dash .ld-kpi { position: relative; overflow: hidden; padding: 18px 20px 16px; color: var(--ld-ink); }
+.lease-dash a.ld-kpi:hover { text-decoration: none; border-color: var(--gold); }
+.ld-kpi::after { content: ''; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle, hsl(38 62% 62% / .16), transparent 70%); }
+.ld-kpi-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ld-ink-2); }
+.ld-kpi-head i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: hsl(38 62% 93%); color: var(--gold-ink); }
+.ld-kpi-head .blue { background: hsl(214 72% 94%); color: hsl(214 60% 42%); }
+.ld-kpi-head .amber { background: hsl(38 92% 92%); color: hsl(33 90% 36%); }
+.ld-kpi-head .green { background: hsl(152 42% 92%); color: hsl(152 44% 30%); }
+.ld-kpi strong { display: block; margin-top: 12px; font: 700 27px/1.1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ld-kpi strong small { margin-left: 5px; font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--ld-ink-2); }
+.ld-sub { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ld-ink-2); }
+.ld-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 99px; background: hsl(0 80% 95%); color: hsl(0 66% 40%); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.ld-badge.amber { background: hsl(38 92% 92%); color: hsl(33 90% 32%); }
+.ld-pair { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ld-grand { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; font-size: 12.5px; color: var(--ld-ink-2); }
+.ld-grand span { display: block; }
+.ld-grand b { color: var(--ld-ink); }
+.ld-grand strong { font: 700 26px/1.3 var(--display); color: var(--ld-ink); }
+.ld-grand strong small { margin-left: 6px; font-size: 13px; color: var(--ld-ink-2); }
+.ld-grand .end { text-align: right; align-self: center; }
+.ld-stack { display: flex; gap: 2px; height: 14px; border-radius: 99px; overflow: hidden; margin-bottom: 14px; background: var(--ld-track); }
+.ld-stack i { min-width: 2px; }
+.lease-dash .ld-key { display: flex; gap: 14px; margin: 16px 0 6px; font-size: 12px; color: var(--ld-ink-2); }
+.ld-key span { display: inline-flex; align-items: center; gap: 6px; }
+.ld-chart { display: flex; gap: 14px; height: 190px; padding-top: 8px; }
+.ld-chart > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ld-bars { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.ld-bars i { width: 38%; max-width: 30px; min-height: 2px; border-radius: 6px 6px 2px 2px; background: var(--sand); }
+.ld-bars .col { background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
+.ld-chart b { font-size: 11.5px; font-weight: 600; color: var(--ld-ink-2); }
+.ld-chart small { font-size: 11.5px; color: var(--ld-ink-2); }
+.ld-chart .now b { color: var(--gold-ink); }
+.section-title { margin: 0 0 4px; }
+.section-title + p { margin: 0 0 12px; }
+@media (max-width: 1100px) { .ld-pair { grid-template-columns: minmax(0, 1fr); } .ld-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .ld-boxes, .ld-kpis { grid-template-columns: minmax(0, 1fr); } .ld-boxes { flex-basis: 100%; } .ld-row { justify-content: center; } }
+/* A wide screen: six figures in one row, then the cards beside each other. */
+@media (min-width: 1700px) {
+  .ld-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ld-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ld-cards > * { grid-column: 1 / -1; }
+  .ld-pair { display: contents; }
+  .ld-pair > *, .ld-cards > .ld-card:has(.ld-table) { order: 1; }
+  .ld-pair > *, .ld-cards > .ld-card:has(.ld-table) { grid-column: span 3; }
+  /* Units and ageing, then collection, debtors and expiring leases. */
+  .ld-pair:has(.ld-table) > *, .ld-pair:not(:has(.ld-table)) > :last-child { grid-column: span 2; }
+}
+@media (min-width: 2300px) {
+  .ld-pair:not(:has(.ld-table)) > *, .ld-cards > .ld-card:has(.ld-table) { grid-column: span 2; }
+  .ld-pair:has(.ld-table) > * { grid-column: span 3; }
+}

@@ -1,0 +1,102 @@
+.desk {
+  --border: #d9e3df;
+  --accent: #0c6655;
+  --pale: #eef6f2;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.desk-head, .desk-panel > header, .desk-tools, .desk-actions, .desk-nav, .desk-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.desk-head, .desk-panel > header, .desk-banner { justify-content: space-between; }
+.desk-head h1 { font-size: clamp(22px,2vw,30px); letter-spacing: -.025em; }
+.desk-tag { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; }
+.desk-nav { gap: 8px 24px; border-bottom: 1px solid var(--border); }
+.desk-nav a { color: #54655e; text-decoration: none; padding: 0 0 9px; border-bottom: 3px solid transparent; font-weight: 600; font-size: 14px; }
+.desk-nav a.active, .desk-nav a:hover { color: var(--accent); border-color: var(--accent); }
+.desk-tools label { font-size: 14px; font-weight: 500; }
+.desk input:not([type=checkbox]), .desk select {
+  font: inherit; color: inherit; background: white; border: 1px solid #b9cdc5;
+  border-radius: 6px; padding: 8px 10px; max-width: 100%; min-width: 0;
+}
+.desk-tools input:not([type=checkbox]) { flex: 1 1 260px; }
+.desk input[type=checkbox] { accent-color: var(--accent); }
+.desk .btn, .desk .link { font-size: 13px; }
+.desk .link { color: var(--accent); font-weight: 600; text-align: start; }
+.desk .btn:hover { border-color: var(--accent); }
+.desk-panel {
+  background: white; border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 2px 4px #20453606; min-width: 0; overflow: hidden;
+}
+.desk-panel > header { padding: 14px 17px; border-bottom: 1px solid var(--border); font-size: 13px; color: #52665f; }
+.desk-panel h2 { color: var(--ink); font-size: 16px; }
+.desk-scroll { overflow: auto; }
+.desk-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: start; }
+.desk-table :is(th,td) { padding: 10px 12px; text-align: start; border-block-end: 1px solid #e7eeeb; }
+.desk-table th { background: #f5f8f6; color: #536960; font-size: 12px; font-weight: 600; }
+.desk-table tbody tr:hover { background: #f6fbf9; }
+.desk-table tfoot { font-weight: 700; background: var(--pale); color: var(--brand); }
+.desk-table tr:last-child td { border-bottom: none; }
+.desk-table td:last-child, .desk-table th:last-child { text-align: end; }
+.desk-table .desk-empty, .desk-caption { color: #5e7069; text-align: start; font-size: 13px; margin: 0; padding: 13px 17px; }
+.management .desk-table :is(th,td) { text-align: end; padding: 10px 8px; }
+.management .desk-table :is(th,td):first-child { text-align: start; padding-inline-start: 16px; min-width: 130px; }
+.management .desk-table td:not(:first-child) { white-space: nowrap; }
+.desk-choices { padding: 10px 17px; font-size: 13px; }
+.desk-choices summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.desk-choices .desk-tools { margin-block: 12px; }
+.ar-strip { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr)); }
+.ar-strip button.btn, .desk-banner {
+  border-radius: 10px; padding: 18px 20px; text-align: start; background: white; border: 1px solid var(--border);
+}
+.ar-strip button.btn:first-child, .desk-banner { background: var(--brand); color: white; }
+.ar-strip button.btn[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ar-strip strong,.desk-banner strong { display: block; font-size: clamp(19px,1.75vw,25px); letter-spacing: -.025em; font-weight: 650; }
+.ar-strip small,.desk-banner small { font-size: 12px; letter-spacing: .02em; opacity: .85; }
+.ar-strip button span { font-size: 14px; opacity: .9; }
+.desk-banner { gap: 16px 36px; }
+.desk-banner div:first-child { margin-inline-end: auto; }
+.desk-banner h2 { font-size: 23px; color: inherit; }
+.inquiry-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 16px; }
+.inquiry-layout > div { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.desk-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(170px,100%),1fr)); gap: 16px; margin: 0; padding: 16px; }
+.desk-fields dt { font-size: 12px; color: #586e66; margin-bottom: 2px; }
+.desk-fields dd { margin: 0; font-weight: 550; font-size: 14px; overflow-wrap: anywhere; }
+.inquiry .desk-table td { max-width: 300px; overflow-wrap: anywhere; }
+.inquiry .desk-table td:last-child { white-space: nowrap; }
+.gender-rows { display: grid; padding: 14px; gap: 8px; }
+.gender-rows .gender-row { display: grid; align-items: center; grid-template-columns: 100px 1fr 12% 14%; gap: 12px; padding: 16px; text-align: end; font-size: 15px; }
+.gender-row span:first-child { text-align: start; }
+.gender-row[aria-pressed=true] { background: var(--pale); border-color: var(--accent); }
+.gender-row meter { width: 100%; min-width: 0; height: 20px; }
+.gender-row meter::-webkit-meter-optimum-value { background: var(--accent); }
+@media(max-width:1050px) {
+  .inquiry-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:600px) {
+  .desk { gap: 12px; }
+  .desk-nav { gap: 8px; }
+  .desk-nav a { font-size:12px; }
+  .gender-rows .gender-row { grid-template-columns:1fr auto auto; padding:10px; }
+  .gender-row meter { grid-row:2; grid-column:1/-1; }
+  .desk-fields { grid-template-columns:1fr 1fr; }
+}
+@media print {
+  .desk, .desk-panel, .desk-scroll, .inquiry-layout, .inquiry-layout > div { display:block; overflow:visible; }
+  .desk-panel, .inquiry-layout > div { margin-block:8px; }
+  .desk-panel > header, .desk-table tr, .desk-fields, .desk-banner { break-inside:avoid; }
+  .desk-panel > header { break-after:avoid; }
+  .desk .desk-table :is(th,td),.management .desk-table td:not(:first-child) { font-size:8pt; white-space:normal; padding:4px; overflow-wrap:anywhere; }
+  .desk .desk-table { table-layout:fixed; }
+  .desk .no-print,.communication-print .desk > :not(#communications) { display:none !important; }
+  .desk .desk-banner, .desk .ar-strip button.btn { color:black; background:white; }
+  .desk .link,.desk a { text-decoration:none; color:black; }
+  .desk-head,.desk-tools { margin-bottom:10px; }
+  .desk .btn { outline:none; }
+}
